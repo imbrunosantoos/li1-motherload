@@ -68,7 +68,7 @@ jogoExemplo = Jogo
   { mapaJogo = mapaExemplo
   , escavadoraJogo = escavadoraExemplo
   , edificiosJogo = [Edificio Posto (0,2), Edificio Refinaria (0,6), Edificio Oficina (0,10)]
-  , objetosJogo = []
+  , objetosJogo = [Dinamite (1,3) duracaoDinamite]
   , creditosJogo = 0
   , lojaJogo = [ (250, Dinamites 3), (500, Carga 40), (800, Deposito 400), (1200, Vida 200)
                , (1500, Broca 2), (3000, Carga 80), (3500, Deposito 800), (4000, Vida 400)
