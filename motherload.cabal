@@ -58,6 +58,7 @@ executable motherload-game
     other-modules:
         Motherload
         Desenhar
+        DesenharJogo
         Eventos
         Tempo
 
