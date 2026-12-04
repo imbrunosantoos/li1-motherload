@@ -62,7 +62,7 @@ escavadoraExemplo = Escavadora
   , quedaEscavadora = 0, voandoEscavadora = False, dinamitesEscavadora = 0
   }
 
--- | Jogo do exemplo do enunciado-É válido
+-- | Jogo do exemplo do enunciado (válido segundo a Tarefa 1), com uma dinamite em (1,3) para haver um objeto para desenhar
 jogoExemplo :: Jogo
 jogoExemplo = Jogo
   { mapaJogo = mapaExemplo
