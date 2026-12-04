@@ -11,16 +11,32 @@ module Motherload where
 
 import Labs2026
 
-data Ecra = EcraMenu | EcraJogo | EcraInstrucoes
+
+-- | Ecrãs da aplicação O 'Desenhar.desenha' desenha cada um de forma diferente
+data Ecra = 
+    -- | Menu inicial, onde se escolhe uma opção.
+            EcraMenu | 
+     -- | Ecrã de jogo, onde se desenha o estado de jogo.
+            EcraJogo | 
+     -- | Ecrã com as teclas da aplicação.
+            EcraInstrucoes
     deriving (Eq, Show)
 
-data OpcaoMenu = OpcaoJogar | OpcaoInstrucoes
+-- | Opções do menu inicial
+data OpcaoMenu =
+    -- | Começar o jogo (passa para o 'EcraJogo')
+                 OpcaoJogar 
+    -- | Ver as teclas da aplicação (passa para o 'EcraInstrucoes')
+                | OpcaoInstrucoes
     deriving (Eq, Show)
 
--- | Estado do jogo no Gloss.
+-- | Estado do jogo no Gloss-o ecrã atual, a opção do menu selecionada e o jogo
 data Motherload = Motherload {
+    -- | Ecrã que está a ser mostrado
     ecraAtual :: Ecra,
+    -- | Opção destacada no menu inicial
     opcaoSelecionada :: OpcaoMenu,
+    -- | Estado de jogo que é desenhado no 'EcraJogo'
     jogoAtual :: Jogo
 }
 
