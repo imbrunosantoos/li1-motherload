@@ -17,11 +17,11 @@ import Tempo
 
 -- | A janela do jogo.
 janela :: Display
-janela = InWindow "Motherload" (1280, 720) (0, 0)
+janela = InWindow "Motherload" (larguraJanela, alturaJanela) (posJanelaX, posJanelaY)
 
 -- | A cor de fundo.
 fundo :: Color
-fundo = white
+fundo = corFundo
 
 -- | Imagens por segundo.
 fr :: Int

@@ -4,7 +4,7 @@ Description : Reação ao teclado e ao rato.
 Copyright   : Adriano Alejandro Pino Ferreira <a110205@alunos.uminho.pt>
               Bruno Ribeiro Souza Santos <a113332@alunos.uminho.pt>
 
-Módulo para alterar o estado do jogo quando o jogador carrega numa tecla ou mexe o rato.
+Módulo para alterar o estado do jogo no Gloss quando o jogador carrega numa tecla ou mexe o rato.
 -}
 module Eventos where
 
@@ -12,6 +12,47 @@ import Graphics.Gloss.Interface.Pure.Game
 
 import Motherload
 
+-- | Avança de forma circular para a opção seguinte do menu.
+proximaOpcao :: OpcaoMenu -> OpcaoMenu
+proximaOpcao OpcaoJogar      = OpcaoInstrucoes
+proximaOpcao OpcaoInstrucoes = OpcaoJogar
+
+-- | Retrocede de forma circular para a opção anterior do menu.
+anteriorOpcao :: OpcaoMenu -> OpcaoMenu
+anteriorOpcao OpcaoJogar      = OpcaoInstrucoes
+anteriorOpcao OpcaoInstrucoes = OpcaoJogar
+
+-- | Confirma a opção selecionada no menu e muda para o ecrã correspondente.
+confirmarOpcaoMenu :: Motherload -> Motherload
+confirmarOpcaoMenu ml = case opcaoSelecionada ml of
+  OpcaoJogar      -> ml { ecraAtual = EcraJogo }
+  OpcaoInstrucoes -> ml { ecraAtual = EcraInstrucoes }
+
+-- | Trata os eventos quando a aplicação está no menu inicial.
+reageEventoMenu :: Event -> Motherload -> Motherload
+reageEventoMenu (EventKey (SpecialKey KeyUp) Down _ _) ml =
+  ml { opcaoSelecionada = anteriorOpcao (opcaoSelecionada ml) }
+reageEventoMenu (EventKey (SpecialKey KeyDown) Down _ _) ml =
+  ml { opcaoSelecionada = proximaOpcao (opcaoSelecionada ml) }
+reageEventoMenu (EventKey (SpecialKey KeyEnter) Down _ _) ml =
+  confirmarOpcaoMenu ml
+reageEventoMenu _ ml = ml
+
+-- | Trata os eventos no ecrã de jogo (permite voltar ao menu com @m@ ou @M@).
+reageEventoJogo :: Event -> Motherload -> Motherload
+reageEventoJogo (EventKey (Char c) Down _ _) ml
+  | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
+reageEventoJogo _ ml = ml
+
+-- | Trata os eventos no ecrã de instruções (permite voltar ao menu com @m@ ou @M@).
+reageEventoInstrucoes :: Event -> Motherload -> Motherload
+reageEventoInstrucoes (EventKey (Char c) Down _ _) ml
+  | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
+reageEventoInstrucoes _ ml = ml
+
 -- | Função que altera o estado do jogo no Gloss.
 reageEventos :: Event -> Motherload -> Motherload
-reageEventos _ e = e
+reageEventos ev ml = case ecraAtual ml of
+  EcraMenu       -> reageEventoMenu ev ml
+  EcraJogo       -> reageEventoJogo ev ml
+  EcraInstrucoes -> reageEventoInstrucoes ev ml

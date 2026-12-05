@@ -9,38 +9,38 @@ O estado que o Gloss faz circular entre o 'Desenhar.desenha', o 'Eventos.reageEv
 -}
 module Motherload where
 
+import Graphics.Gloss (Color, greyN, makeColor)
 import Labs2026
 
+-- | Ecrãs da aplicação. O 'Desenhar.desenha' desenha cada um de forma diferente.
+data Ecra
+  = -- | Menu inicial, onde se escolhe uma opção.
+    EcraMenu
+  | -- | Ecrã de jogo, onde se desenha o estado de jogo.
+    EcraJogo
+  | -- | Ecrã com as teclas da aplicação.
+    EcraInstrucoes
+  deriving (Eq, Show)
 
--- | Ecrãs da aplicação O 'Desenhar.desenha' desenha cada um de forma diferente
-data Ecra = 
-    -- | Menu inicial, onde se escolhe uma opção.
-            EcraMenu | 
-     -- | Ecrã de jogo, onde se desenha o estado de jogo.
-            EcraJogo | 
-     -- | Ecrã com as teclas da aplicação.
-            EcraInstrucoes
-    deriving (Eq, Show)
+-- | Opções do menu inicial.
+data OpcaoMenu
+  = -- | Começar o jogo (passa para o 'EcraJogo').
+    OpcaoJogar
+  | -- | Ver as teclas da aplicação (passa para o 'EcraInstrucoes').
+    OpcaoInstrucoes
+  deriving (Eq, Show)
 
--- | Opções do menu inicial
-data OpcaoMenu =
-    -- | Começar o jogo (passa para o 'EcraJogo')
-                 OpcaoJogar 
-    -- | Ver as teclas da aplicação (passa para o 'EcraInstrucoes')
-                | OpcaoInstrucoes
-    deriving (Eq, Show)
-
--- | Estado do jogo no Gloss-o ecrã atual, a opção do menu selecionada e o jogo
-data Motherload = Motherload {
-    -- | Ecrã que está a ser mostrado
+-- | Estado do jogo no Gloss: o ecrã atual, a opção do menu selecionada e o jogo.
+data Motherload = Motherload
+  { -- | Ecrã que está a ser mostrado.
     ecraAtual :: Ecra,
-    -- | Opção destacada no menu inicial
+    -- | Opção destacada no menu inicial.
     opcaoSelecionada :: OpcaoMenu,
-    -- | Estado de jogo que é desenhado no 'EcraJogo'
+    -- | Estado de jogo que é desenhado no 'EcraJogo'.
     jogoAtual :: Jogo
-}
+  }
 
--- | Mapa exemplo do enunciado- 7 linhas e 13 colunas
+-- | Mapa exemplo do enunciado: 7 linhas e 13 colunas.
 mapaExemplo :: Mapa
 mapaExemplo =
   [ replicate 13 Ar
@@ -52,7 +52,7 @@ mapaExemplo =
   , [Minerio Ouro, Terra, Terra, Rocha, Terra, Terra, Terra, Terra, Minerio Platina, Terra, Terra, Rocha, Terra]
   ]
 
--- | Escavadora do exemplo do enunciado, em (4,3), com o depósito e a vida cheios e a carga vazia
+-- | Escavadora do exemplo do enunciado, em (4,3), com o depósito e a vida cheios e a carga vazia.
 escavadoraExemplo :: Escavadora
 escavadoraExemplo = Escavadora
   { posicaoEscavadora = (4,3), direcaoEscavadora = Baixo
@@ -62,7 +62,7 @@ escavadoraExemplo = Escavadora
   , quedaEscavadora = 0, voandoEscavadora = False, dinamitesEscavadora = 0
   }
 
--- | Jogo do exemplo do enunciado (válido segundo a Tarefa 1), com uma dinamite em (1,3) para haver um objeto para desenhar
+-- | Jogo do exemplo do enunciado (válido segundo a Tarefa 1), com uma dinamite em (1,3).
 jogoExemplo :: Jogo
 jogoExemplo = Jogo
   { mapaJogo = mapaExemplo
@@ -75,10 +75,54 @@ jogoExemplo = Jogo
                , (5000, Broca 3) ]
   }
 
-
 -- | Estado inicial do jogo.
 estadoInicial :: Motherload
-estadoInicial = Motherload { ecraAtual = EcraMenu,
-                             opcaoSelecionada = OpcaoJogar,
-                             jogoAtual = jogoExemplo
-                            }
+estadoInicial = Motherload
+  { ecraAtual = EcraMenu
+  , opcaoSelecionada = OpcaoJogar
+  , jogoAtual = jogoExemplo
+  }
+
+-- | Largura da janela em píxeis.
+larguraJanela :: Int
+larguraJanela = 1280
+
+-- | Altura da janela em píxeis.
+alturaJanela :: Int
+alturaJanela = 720
+
+-- | Posição horizontal inicial da janela no ecrã.
+posJanelaX :: Int
+posJanelaX = 0
+
+-- | Posição vertical inicial da janela no ecrã.
+posJanelaY :: Int
+posJanelaY = 0
+
+-- | Lado de cada bloco em píxeis.
+tamanhoBloco :: Float
+tamanhoBloco = 32
+
+-- | Cor de fundo da aplicação.
+corFundo :: Color
+corFundo = makeColor 0.07 0.09 0.14 1.0
+
+-- | Cor do título principal.
+corTitulo :: Color
+corTitulo = makeColor 1.0 0.82 0.20 1.0
+
+-- | Cor da opção selecionada no menu.
+corSelecionada :: Color
+corSelecionada = makeColor 0.25 0.90 0.55 1.0
+
+-- | Cor das opções não selecionadas e do texto secundário.
+corNormal :: Color
+corNormal = greyN 0.85
+
+-- | Escala aplicada ao texto normal do Gloss.
+escalaTextoNormal :: Float
+escalaTextoNormal = 0.22
+
+-- | Escala aplicada ao título do menu.
+escalaTitulo :: Float
+escalaTitulo = 0.45

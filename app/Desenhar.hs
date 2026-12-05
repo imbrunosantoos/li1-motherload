@@ -4,14 +4,18 @@ Description : Desenho do jogo.
 Copyright   : Adriano Alejandro Pino Ferreira <a110205@alunos.uminho.pt>
               Bruno Ribeiro Souza Santos <a113332@alunos.uminho.pt>
 
-Módulo para desenhar o estado do jogo no Gloss.
+Módulo para desenhar o ecrã ativo no Gloss.
 -}
 module Desenhar where
 
 import Graphics.Gloss
 
+import DesenharMenu (desenhaInstrucoes, desenhaMenu)
 import Motherload
 
--- | Função que desenha o estado do jogo no Gloss.
+-- | Função que desenha o estado atual da aplicação no Gloss.
 desenha :: Motherload -> Picture
-desenha _ = Translate (-250) 0 $ Scale 0.3 0.3 $ Text "Bem-vindo ao Motherload!"
+desenha ml = case ecraAtual ml of
+  EcraMenu       -> desenhaMenu ml
+  EcraJogo       -> Blank
+  EcraInstrucoes -> desenhaInstrucoes
