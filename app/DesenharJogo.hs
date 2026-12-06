@@ -73,6 +73,14 @@ desenhaEdificio dimensao ed =
   colocaNaPosicao dimensao (posicaoEdificio ed) quadrado
   where
     quadrado = color (corEdificio (tipoEdificio ed)) (rectangleSolid tamanhoBloco tamanhoBloco)
+
+
+-- | Desenha uma dinamite como um pequeno círculo preto.
+desenhaObjeto :: Dimensao -> Objeto -> Picture
+desenhaObjeto dimensao obj =
+  colocaNaPosicao dimensao (posicaoDinamite obj) bola
+  where
+    bola = color black (circleSolid (tamanhoBloco / 4))
     
 desenhaJogo :: Jogo -> Picture
 desenhaJogo jogo = pictures [ desenhaMapa (mapaJogo jogo) ]
