@@ -23,3 +23,9 @@ corBloco Lava        = orange
 -- | Desenha um bloco como um quadrado de lado 'tamanhoBloco', pintado com a cor do 'corBloco' e centrado na origem
 desenhaBloco :: Bloco -> Picture
 desenhaBloco bloco = color (corBloco bloco) (rectangleSolid tamanhoBloco tamanhoBloco)
+
+posicaoParaPonto :: Dimensao -> Posicao -> Point
+posicaoParaPonto (linhas, colunas) (l, c) = (x, y)
+  where
+    x = (fromIntegral c - (fromIntegral colunas - 1) / 2) * tamanhoBloco
+    y = ((fromIntegral linhas - 1) / 2 - fromIntegral l) * tamanhoBloco
