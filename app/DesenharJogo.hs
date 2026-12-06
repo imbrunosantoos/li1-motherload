@@ -1,10 +1,18 @@
+{-|
+Module      : DesenharJogo
+Description : Desenho do estado de jogo.
+Copyright   : Adriano Alejandro Pino Ferreira <a110205@alunos.uminho.pt>
+              Bruno Ribeiro Souza Santos <a113332@alunos.uminho.pt>
+
+Funções para desenhar o estado de jogo no Gloss: o mapa, a escavadora, os edifícios e os objetos.
+-}
 module DesenharJogo where
 
 import Graphics.Gloss
 import Labs2026
 import Motherload (tamanhoBloco)
 
-
+-- | Cor de cada tipo de bloco no mapa. Todos os minérios têm a mesma cor
 corBloco :: Bloco -> Color
 corBloco Ar          = azure
 corBloco Terra       = makeColorI 139 69 19 255
@@ -12,5 +20,6 @@ corBloco Rocha       = greyN 0.5
 corBloco (Minerio _) = yellow
 corBloco Lava        = orange 
 
+-- | Desenha um bloco como um quadrado de lado 'tamanhoBloco', pintado com a cor do 'corBloco' e centrado na origem
 desenhaBloco :: Bloco -> Picture
 desenhaBloco bloco = color (corBloco bloco) (rectangleSolid tamanhoBloco tamanhoBloco)
