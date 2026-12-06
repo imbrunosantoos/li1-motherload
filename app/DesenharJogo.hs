@@ -32,11 +32,13 @@ posicaoParaPonto (linhas, colunas) (l, c) = (x, y)
     x = (fromIntegral c - (fromIntegral colunas - 1) / 2) * tamanhoBloco
     y = ((fromIntegral linhas - 1) / 2 - fromIntegral l) * tamanhoBloco
 
+-- | Desenha um bloco no ponto do ecrã que corresponde a sua posição no mapa
 desenhaBlocoNaPosicao :: Dimensao -> Posicao -> Bloco -> Picture
 desenhaBlocoNaPosicao dimensao pos bloco = translate x y (desenhaBloco bloco)
   where
     (x, y) = posicaoParaPonto dimensao pos
 
+-- | Desenha o mapa todo, com cada bloco no seu sítio, centrado na janela
 desenhaMapa :: Mapa -> Picture
 desenhaMapa mapa =
   pictures [ desenhaBlocoNaPosicao dimensao (l, c) bloco
