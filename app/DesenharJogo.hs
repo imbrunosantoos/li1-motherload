@@ -24,6 +24,8 @@ corBloco Lava        = orange
 desenhaBloco :: Bloco -> Picture
 desenhaBloco bloco = color (corBloco bloco) (rectangleSolid tamanhoBloco tamanhoBloco)
 
+-- | Converte a posição de um bloco na matriz (linha, coluna) no ponto do ecrã onde fica o seu centro
+-- O mapa fica centrado na janela, e a linha 0 fica em cima, porque no Gloss o y cresce para cima
 posicaoParaPonto :: Dimensao -> Posicao -> Point
 posicaoParaPonto (linhas, colunas) (l, c) = (x, y)
   where
