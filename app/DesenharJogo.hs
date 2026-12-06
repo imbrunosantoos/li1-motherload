@@ -61,5 +61,18 @@ desenhaEscavadora dimensao esc =
     lado = tamanhoBloco * 0.8
     quadrado = color red (rectangleSolid lado lado)
 
+-- | Cor de cada tipo de edifício.
+corEdificio :: TipoEdificio -> Color
+corEdificio Posto     = green
+corEdificio Refinaria = violet
+corEdificio Oficina   = cyan
+
+-- | Desenha um edifício como um quadrado com a cor do seu tipo.
+desenhaEdificio :: Dimensao -> Edificio -> Picture
+desenhaEdificio dimensao ed =
+  colocaNaPosicao dimensao (posicaoEdificio ed) quadrado
+  where
+    quadrado = color (corEdificio (tipoEdificio ed)) (rectangleSolid tamanhoBloco tamanhoBloco)
+    
 desenhaJogo :: Jogo -> Picture
 desenhaJogo jogo = pictures [ desenhaMapa (mapaJogo jogo) ]
