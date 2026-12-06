@@ -11,6 +11,7 @@ module DesenharJogo where
 import Graphics.Gloss
 import Labs2026
 import Motherload (tamanhoBloco)
+import Tarefa0_geral (dimensaoMatriz)
 
 -- | Cor de cada tipo de bloco no mapa. Todos os minérios têm a mesma cor
 corBloco :: Bloco -> Color
