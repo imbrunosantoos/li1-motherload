@@ -47,5 +47,19 @@ desenhaMapa mapa =
   where
     dimensao = dimensaoMatriz mapa
 
+-- | Move uma imagem para o ponto do ecrã que corresponde a uma posição do mapa.
+colocaNaPosicao :: Dimensao -> Posicao -> Picture -> Picture
+colocaNaPosicao dimensao pos imagem = translate x y imagem
+  where
+    (x, y) = posicaoParaPonto dimensao pos
+
+-- | Desenha a escavadora como um quadrado vermelho, um pouco mais pequeno do que um bloco.
+desenhaEscavadora :: Dimensao -> Escavadora -> Picture
+desenhaEscavadora dimensao esc =
+  colocaNaPosicao dimensao (posicaoEscavadora esc) quadrado
+  where
+    lado = tamanhoBloco * 0.8
+    quadrado = color red (rectangleSolid lado lado)
+
 desenhaJogo :: Jogo -> Picture
 desenhaJogo jogo = pictures [ desenhaMapa (mapaJogo jogo) ]
