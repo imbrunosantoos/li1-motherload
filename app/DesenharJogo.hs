@@ -31,3 +31,15 @@ posicaoParaPonto (linhas, colunas) (l, c) = (x, y)
   where
     x = (fromIntegral c - (fromIntegral colunas - 1) / 2) * tamanhoBloco
     y = ((fromIntegral linhas - 1) / 2 - fromIntegral l) * tamanhoBloco
+
+desenhaBlocoNaPosicao :: Dimensao -> Posicao -> Bloco -> Picture
+desenhaBlocoNaPosicao dimensao pos bloco = translate x y (desenhaBloco bloco)
+  where
+    (x, y) = posicaoParaPonto dimensao pos
+
+desenhaMapa :: Mapa -> Picture
+desenhaMapa mapa =
+  pictures [ desenhaBlocoNaPosicao dimensao (l, c) bloco
+           | (l, linha) <- zip [0 ..] mapa, (c, bloco) <- zip [0 ..] linha]
+  where
+    dimensao = dimensaoMatriz mapa
