@@ -10,8 +10,8 @@ module DesenharJogo where
 
 import Graphics.Gloss
 import Labs2026
-import Motherload (tamanhoBloco)
-import Tarefa0_geral (dimensaoMatriz)
+import Motherload 
+import Tarefa0_geral
 
 -- | Cor de cada tipo de bloco no mapa. Todos os minérios têm a mesma cor
 corBloco :: Bloco -> Color
@@ -46,3 +46,6 @@ desenhaMapa mapa =
            | (l, linha) <- zip [0 ..] mapa, (c, bloco) <- zip [0 ..] linha]
   where
     dimensao = dimensaoMatriz mapa
+
+desenhaJogo :: Jogo -> Picture
+desenhaJogo jogo = pictures [ desenhaMapa (mapaJogo jogo) ]
