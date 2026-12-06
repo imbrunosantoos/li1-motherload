@@ -81,6 +81,14 @@ desenhaObjeto dimensao obj =
   colocaNaPosicao dimensao (posicaoDinamite obj) bola
   where
     bola = color black (circleSolid (tamanhoBloco / 4))
-    
+
+-- | Desenha o estado de jogo: o mapa por baixo, depois os edifícios e os objetos, e a escavadora por cima de tudo.
 desenhaJogo :: Jogo -> Picture
-desenhaJogo jogo = pictures [ desenhaMapa (mapaJogo jogo) ]
+desenhaJogo jogo =
+  pictures ( [desenhaMapa mapa]
+          ++ map (desenhaEdificio dimensao) (edificiosJogo jogo)
+          ++ map (desenhaObjeto dimensao) (objetosJogo jogo)
+          ++ [desenhaEscavadora dimensao (escavadoraJogo jogo)] )
+  where
+    mapa = mapaJogo jogo
+    dimensao = dimensaoMatriz mapa
