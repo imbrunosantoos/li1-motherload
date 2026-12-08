@@ -1,0 +1,19 @@
+{-|
+Module      : Tarefa6
+Description : Bot que joga automaticamente.
+Copyright   : Adriano Alejandro Pino Ferreira <a110205@alunos.uminho.pt>
+              Bruno Ribeiro Souza Santos <a113332@alunos.uminho.pt>
+
+Módulo para a realização da Tarefa 6 de LI1\/LP1 em 2026\/27.
+-}
+module Tarefa6 where
+
+import Labs2026
+
+{-| Função principal da Tarefa 6. Dado um número máximo de jogadas e um estado de jogo, devolve a
+sequência de jogadas a efetuar a partir desse estado.
+
+A lista pode ter menos jogadas do que o máximo; as jogadas para além do máximo são ignoradas.
+-}
+bot :: Int -> Jogo -> [Jogada]
+bot i j = undefined

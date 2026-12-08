@@ -23,6 +23,7 @@ library
         Tarefa1
         Tarefa2
         Tarefa3
+        Tarefa6
 
     build-depends:
         base, random
@@ -51,6 +52,10 @@ executable t2-feedback
 executable t3-feedback
     import:           feedback
     main-is:          Tarefa3Feedback.hs
+
+executable t6-feedback
+    import:           feedback
+    main-is:          Tarefa6Feedback.hs
 
 executable motherload-game
     import:           warnings
