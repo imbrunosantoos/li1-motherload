@@ -19,6 +19,7 @@ module Magic
   , TaskData (..)
   , taskNumber
   , runTest
+  , runTestLimite
   , runFeedback
 
     -- * Codificação
@@ -35,9 +36,12 @@ import Data.Char (chr, isAlphaNum, ord)
 import Data.Maybe (fromMaybe)
 import System.Environment (getArgs, getProgName, lookupEnv)
 import System.Exit (exitFailure)
+import System.IO (hSetEncoding, stderr, stdout)
+import qualified System.IO
 import System.Info (os)
 import System.Process (callProcess)
 import System.Timeout (timeout)
+import Text.Read (readMaybe)
 
 import Labs2026
 
@@ -51,6 +55,8 @@ data TaskData
   = T1 {t1_inputs :: [Jogo], t1_outputs :: [Error Bool]}
   | T2 {t2_inputs :: [(Jogada, Jogo)], t2_outputs :: [Error Jogo]}
   | T3 {t3_inputs :: [Jogo], t3_outputs :: [Error Jogo]}
+  | -- | O número máximo de jogadas e o jogo inicial, e as jogadas do bot.
+    T6 {t6_inputs :: [(Int, Jogo)], t6_outputs :: [Error [Jogada]]}
   deriving (Eq, Show)
 
 -- | O número da tarefa.
@@ -58,30 +64,72 @@ taskNumber :: TaskData -> Int
 taskNumber T1 {} = 1
 taskNumber T2 {} = 2
 taskNumber T3 {} = 3
+taskNumber T6 {} = 6
 
--- | Segundos que um teste pode demorar.
-tempoLimite :: Int
-tempoLimite = 2
+-- | Segundos que um teste pode demorar: o valor da variável de ambiente
+-- @FEEDBACK_TEMPO_LIMITE_TESTE@ ou, sem ela, o valor dado.
+tempoLimite :: Double -> IO Double
+tempoLimite omissao = do
+  valor <- lookupEnv "FEEDBACK_TEMPO_LIMITE_TESTE"
+  return (fromMaybe omissao (valor >>= readMaybe))
 
 -- | Calcula o resultado de um teste por completo, apanhando os erros (@undefined@, @error@,
--- padrões em falta, ...) e os testes que não terminam.
+-- padrões em falta, ...) e os testes que demoram mais de 2 segundos, ou do valor da variável de
+-- ambiente @FEEDBACK_TEMPO_LIMITE_TESTE@, se existir.
 runTest :: Show a => a -> IO (Error a)
-runTest a = do
-  r <- try (timeout (tempoLimite * 1000000) (evaluate (length (show a))))
+runTest = runTestLimite 2
+
+-- | Como o 'runTest', mas com os segundos que o teste pode demorar. A Tarefa 6 dá 5 segundos a
+-- cada teste, porque um bot faz centenas de jogadas. A variável de ambiente
+-- @FEEDBACK_TEMPO_LIMITE_TESTE@, se existir, conta em vez deste valor.
+runTestLimite :: Show a => Double -> a -> IO (Error a)
+runTestLimite omissao a = do
+  limite <- tempoLimite omissao
+  r <- try (timeout (round (limite * 1000000)) (evaluate (length (show a))))
   return $ case r of
     Left e -> Left (show (e :: SomeException))
-    Right Nothing -> Left ("Tempo esgotado: o teste demorou mais de " ++ show tempoLimite ++ " segundos")
+    Right Nothing -> Left ("Tempo esgotado: o teste demorou mais de " ++ mostraSegundos limite ++ " segundos")
     Right (Just _) -> Right a
+
+-- | Os segundos sem casas decimais quando são um número inteiro: @2@ e não @2.0@.
+mostraSegundos :: Double -> String
+mostraSegundos s
+  | s == fromIntegral n = show n
+  | otherwise = show s
+  where
+    n = round s :: Int
 
 -- | Grava os resultados em @t\<N\>.feedback@ e abre a página de feedback no browser, exceto com a
 -- opção @--no-open@ (@cabal run t1-feedback -- --no-open@).
 --
 -- __NB:__ Se o /input/ de algum teste der erro não há nada para mostrar: indica qual é e termina.
+--
+-- Com a variável de ambiente @FEEDBACK_INPUT@ só grava os /inputs/ nesse ficheiro (ver
+-- 'gravaEntradas').
 runFeedback :: TaskData -> IO ()
 runFeedback dta = do
+  hSetEncoding stdout System.IO.utf8
+  hSetEncoding stderr System.IO.utf8
+  entradas <- lookupEnv "FEEDBACK_INPUT"
+  case entradas of
+    Just ficheiro -> gravaEntradas ficheiro dta
+    Nothing -> mostraFeedback dta
+
+-- | Grava os /inputs/ dos testes num ficheiro, o @show@ de cada um numa linha, e não abre a
+-- página. Os /inputs/ que dão erro ficam de fora.
+gravaEntradas :: FilePath -> TaskData -> IO ()
+gravaEntradas ficheiro dta = do
+  resultados <- mapM runTest (inputsTexto dta)
+  let bons = [s | Right s <- resultados]
+  writeFile ficheiro (unlines bons)
+  putStrLn (show (length bons) ++ " inputs gravados em " ++ ficheiro ++ "; " ++ show (length resultados - length bons) ++ " com erro.")
+
+-- | Grava os resultados e abre a página de feedback (ver 'runFeedback').
+mostraFeedback :: TaskData -> IO ()
+mostraFeedback dta = do
   abre <- abreBrowserOpcao
   verificaInputs dta
-  pagina <- fromMaybe paginaFeedback <$> lookupEnv "LI1_FEEDBACK_URL"
+  pagina <- fromMaybe paginaFeedback <$> lookupEnv "FEEDBACK_URL"
   let ficheiro = "t" ++ show (taskNumber dta) ++ ".feedback"
       dados = encToBase64 (bitsTaskData dta)
       uri = pagina ++ "#flags=" ++ concatMap codificaURI dados
@@ -116,18 +164,21 @@ abreBrowserOpcao = do
 -- @undefined@. Os testes são numerados a partir de 0, como na página.
 verificaInputs :: TaskData -> IO ()
 verificaInputs dta = do
-  resultados <- mapM runTest inputs
+  resultados <- mapM runTest (inputsTexto dta)
   case [(i, e) | (i, Left e) <- zip [0 :: Int ..] resultados] of
     [] -> return ()
     ((i, e) : _) -> do
       putStrLn ("\x1b[31m*\x1b[0m O teste #" ++ show i ++ " de testesTarefa" ++ show (taskNumber dta) ++ " dá erro:")
       putStrLn e
       exitFailure
-  where
-    inputs = case dta of
-      T1 i _ -> map show i
-      T2 i _ -> map show i
-      T3 i _ -> map show i
+
+-- | O @show@ do /input/ de cada teste.
+inputsTexto :: TaskData -> [String]
+inputsTexto dta = case dta of
+  T1 i _ -> map show i
+  T2 i _ -> map show i
+  T3 i _ -> map show i
+  T6 i _ -> map show i
 
 -- | A página de feedback publicada.
 paginaFeedback :: String
@@ -281,12 +332,14 @@ bitsJogada x = case x of
   Compra i -> bitsNatural 3 5 ++ bitsInt i
   LargaDinamite -> bitsNatural 3 6
 
--- | Os dados de uma tarefa: o número da tarefa menos um com 2 bits, os /inputs/ e os resultados.
+-- | Os dados de uma tarefa: o índice da tarefa com 2 bits (0, 1 e 2 para as Tarefas 1, 2 e 3, 3 para
+-- a Tarefa 6), os /inputs/ e os resultados.
 bitsTaskData :: TaskData -> Bits
 bitsTaskData t = case t of
   T1 i o -> bitsNatural 2 0 ++ bitsLista bitsJogo i ++ bitsLista (bitsError bitsBool) o
   T2 i o -> bitsNatural 2 1 ++ bitsLista (bitsPar bitsJogada bitsJogo) i ++ bitsLista (bitsError bitsJogo) o
   T3 i o -> bitsNatural 2 2 ++ bitsLista bitsJogo i ++ bitsLista (bitsError bitsJogo) o
+  T6 i o -> bitsNatural 2 3 ++ bitsLista (bitsPar bitsInt bitsJogo) i ++ bitsLista (bitsError (bitsLista bitsJogada)) o
 
 -- | Agrupa os bits em bytes, completando o último com zeros, e escreve-os em base64.
 encToBase64 :: Bits -> String

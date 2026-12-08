@@ -3,7 +3,7 @@
 # Mede a cobertura dos testes de uma tarefa: corre o t<N>-feedback compilado com cobertura e mostra
 # quanto do código de lib/ foi usado. O relatório completo fica em dist-coverage/t<N>/hpc_index.html.
 #
-# Uso: bin/coverage (t1 | t2 | t3)
+# Uso: bin/coverage (t1 | t2 | t3 | t6)
 
 set -Eeuo pipefail
 
@@ -11,11 +11,11 @@ set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 
 case "${1:-}" in
-  t1 | t2 | t3)
+  t1 | t2 | t3 | t6)
     tarefa="$1"
     ;;
   *)
-    echo "Uso: $0 (t1 | t2 | t3)" >&2
+    echo "Uso: $0 (t1 | t2 | t3 | t6)" >&2
     exit 1
     ;;
 esac
