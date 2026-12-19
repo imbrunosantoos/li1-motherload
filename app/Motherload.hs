@@ -37,7 +37,13 @@ data Motherload = Motherload
     -- | Opção destacada no menu inicial.
     opcaoSelecionada :: OpcaoMenu,
     -- | Estado de jogo que é desenhado no 'EcraJogo'.
-    jogoAtual :: Jogo
+    jogoAtual :: Jogo,
+
+    tempoAcumulado :: Float,
+
+    direcaoPremida :: Maybe Direcao,
+
+    jogadaPendente :: Maybe Jogada
   }
 
 -- | Mapa exemplo do enunciado: 7 linhas e 13 colunas.
@@ -77,10 +83,13 @@ jogoExemplo = Jogo
 
 -- | Estado inicial do jogo.
 estadoInicial :: Motherload
-estadoInicial = Motherload
-  { ecraAtual = EcraMenu
+estadoInicial        = Motherload
+  { ecraAtual        = EcraMenu
   , opcaoSelecionada = OpcaoJogar
-  , jogoAtual = jogoExemplo
+  , jogoAtual        = jogoExemplo
+  , tempoAcumulado   = 0
+  , direcaoPremida   = Nothing
+  , jogadaPendente   = Nothing
   }
 
 -- | Largura da janela em píxeis.
