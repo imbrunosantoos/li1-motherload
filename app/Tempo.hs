@@ -18,6 +18,10 @@ type Segundos = Float
 reageTempo :: Segundos -> Motherload -> Motherload
 reageTempo _ e = e
 
+-- | A jogada a aplicar neste tick, por ordem de prioridade
+-- a 'jogadaPendente', se houver (uma ação de uma só vez, como 'LargaDinamite')
+-- senão, um 'Move' na 'direcaoPremida', se houver uma seta carregada
+-- ou 'Parado', que desliga os propulsores
 jogadaDoTick :: Motherload -> Jogada
 jogadaDoTick ml = case jogadaPendente(ml) of
     Just j -> j
