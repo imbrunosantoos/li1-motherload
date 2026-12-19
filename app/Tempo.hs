@@ -10,6 +10,8 @@ module Tempo where
 
 import Motherload
 import Labs2026
+import Tarefa2
+import Tarefa3
 
 -- | Tempo em segundos.
 type Segundos = Float
@@ -28,3 +30,7 @@ jogadaDoTick ml = case jogadaPendente(ml) of
     Nothing -> case direcaoPremida(ml) of
         Just d -> Move d
         Nothing -> Parado
+
+fazTick :: Motherload -> Motherload
+fazTick ml = ml {jogoAtual = avancaTempo (efetuaJogada (jogadaDoTick ml) (jogoAtual ml)),
+                jogadaPendente = Nothing}
