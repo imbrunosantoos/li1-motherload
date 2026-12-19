@@ -86,7 +86,7 @@ jogoExemplo = Jogo
 
 -- | Estado inicial do jogo.
 estadoInicial :: Motherload
-estadoInicial        = Motherload
+estadoInicial = Motherload
   { ecraAtual        = EcraMenu
   , opcaoSelecionada = OpcaoJogar
   , jogoAtual        = jogoExemplo
