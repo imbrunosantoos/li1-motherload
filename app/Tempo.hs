@@ -17,6 +17,11 @@ import Tarefa3
 type Segundos = Float
 
 -- | Função que avança o tempo no estado do jogo no Gloss.
+--  é chamada 60 vezes por segundo, com os segundos
+-- que passaram desde a chamada anterior
+-- fora do ecrã do jogo não faz nada, no jogo , junta esse tempo ao tempoAcumulado e, quando
+-- ele chega a duracaoTick, faz um tick e tira ao tempo acumulado
+-- o que sobra passa para o tick seguinte, para o jogo não atrasar
 reageTempo :: Segundos -> Motherload -> Motherload
 reageTempo dt ml 
         | ecraAtual (ml) /= EcraJogo = ml
