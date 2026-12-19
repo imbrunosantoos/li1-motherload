@@ -139,5 +139,6 @@ escalaTextoNormal = 0.22
 escalaTitulo :: Float
 escalaTitulo = 0.45
 
+-- | Segundos que dura um tick: de quanto em quanto tempo se aplica uma jogada e o jogo avança
 duracaoTick :: Float
 duracaoTick = 0.15
