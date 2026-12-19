@@ -30,7 +30,8 @@ data OpcaoMenu
     OpcaoInstrucoes
   deriving (Eq, Show)
 
--- | Estado do jogo no Gloss: o ecrã atual, a opção do menu selecionada e o jogo.
+-- | Estado do jogo no Gloss: o ecrã atual, a opção do menu selecionada, o jogo e o que é
+-- preciso para os ticks (o tempo acumulado, a seta carregada e a ação pendente).
 data Motherload = Motherload
   { -- | Ecrã que está a ser mostrado.
     ecraAtual :: Ecra,
@@ -38,11 +39,13 @@ data Motherload = Motherload
     opcaoSelecionada :: OpcaoMenu,
     -- | Estado de jogo que é desenhado no 'EcraJogo'.
     jogoAtual :: Jogo,
-
+    -- | Segundos que passaram desde o último tick, quando chegam à duração de um tick,
+    -- faz-se um tick e tira-se essa duração
     tempoAcumulado :: Float,
-
+    -- | Seta que está carregada agora, ou nothing, se não houver nenhuma,
+    -- dá a jogada move nessa direção
     direcaoPremida :: Maybe Direcao,
-
+    -- | Ação de uma só vez à espera do próximo tick, por exemplo da LargaDinamite
     jogadaPendente :: Maybe Jogada
   }
 
