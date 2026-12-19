@@ -138,3 +138,6 @@ escalaTextoNormal = 0.22
 -- | Escala aplicada ao título do menu.
 escalaTitulo :: Float
 escalaTitulo = 0.45
+
+duracaoTick :: Float
+duracaoTick = 0.15
