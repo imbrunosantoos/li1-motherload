@@ -31,6 +31,7 @@ jogadaDoTick ml = case jogadaPendente(ml) of
         Just d -> Move d
         Nothing -> Parado
 
+-- | Avança o jogo um tick
 fazTick :: Motherload -> Motherload
 fazTick ml = ml {jogoAtual = avancaTempo (efetuaJogada (jogadaDoTick ml) (jogoAtual ml)),
                 jogadaPendente = Nothing}
