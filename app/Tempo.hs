@@ -18,7 +18,10 @@ type Segundos = Float
 
 -- | Função que avança o tempo no estado do jogo no Gloss.
 reageTempo :: Segundos -> Motherload -> Motherload
-reageTempo _ e = e
+reageTempo dt ml 
+        | ecraAtual (ml) /= EcraJogo = ml
+        |(tempoAcumulado ml + dt) < duracaoTick = ml {tempoAcumulado = tempoAcumulado(ml) + dt}
+        | otherwise = (fazTick ml) {tempoAcumulado = tempoAcumulado(ml) + dt - duracaoTick} 
 
 -- | A jogada a aplicar neste tick, por ordem de prioridade
 -- a 'jogadaPendente', se houver (uma ação de uma só vez, como 'LargaDinamite')
