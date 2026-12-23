@@ -22,6 +22,7 @@ anteriorOpcao :: OpcaoMenu -> OpcaoMenu
 anteriorOpcao OpcaoJogar      = OpcaoInstrucoes
 anteriorOpcao OpcaoInstrucoes = OpcaoJogar
 
+-- | Traduz uma tecla do Gloss na direção da escavadora correspondente
 teclaParaDirecao :: Key -> Maybe Direcao
 teclaParaDirecao (SpecialKey KeyUp)    = Just Cima
 teclaParaDirecao (SpecialKey KeyDown)  = Just Baixo
