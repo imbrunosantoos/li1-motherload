@@ -51,7 +51,7 @@ reageEventoMenu (EventKey (SpecialKey KeyEnter) Down _ _) ml =
   confirmarOpcaoMenu ml
 reageEventoMenu _ ml = ml
 
--- | Trata os eventos no ecrã de jogo - as setas e o WASD escolhem a direção e a tecla M volta ao menu.
+-- | Trata os eventos no ecrã de jogo - as setas e o WASD escolhem a direção, o espaço larga uma dinamite e a tecla M volta ao menu.
 reageEventoJogo :: Event -> Motherload -> Motherload
 reageEventoJogo (EventKey (Char c) Down _ _) ml
   | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
