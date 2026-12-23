@@ -28,11 +28,12 @@ teclaParaDirecao (SpecialKey KeyUp)    = Just Cima
 teclaParaDirecao (SpecialKey KeyDown)  = Just Baixo
 teclaParaDirecao (SpecialKey KeyLeft)  = Just Esquerda
 teclaParaDirecao (SpecialKey KeyRight) = Just Direita
-teclaParaDirecao (Char c) 
+teclaParaDirecao (Char c)
                 | c == 'w' || c == 'W' = Just Cima
                 | c == 'a' || c == 'A' = Just Esquerda
                 | c == 's' || c == 'S' = Just Baixo
                 | c == 'd' || c == 'D' = Just Direita
+teclaParaDirecao _ = Nothing
 
 -- | Confirma a opção selecionada no menu e muda para o ecrã correspondente.
 confirmarOpcaoMenu :: Motherload -> Motherload
