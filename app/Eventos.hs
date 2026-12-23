@@ -9,7 +9,7 @@ Módulo para alterar o estado do jogo no Gloss quando o jogador carrega numa tec
 module Eventos where
 
 import Graphics.Gloss.Interface.Pure.Game
-
+import Labs2026
 import Motherload
 
 -- | Avança de forma circular para a opção seguinte do menu.
@@ -21,6 +21,17 @@ proximaOpcao OpcaoInstrucoes = OpcaoJogar
 anteriorOpcao :: OpcaoMenu -> OpcaoMenu
 anteriorOpcao OpcaoJogar      = OpcaoInstrucoes
 anteriorOpcao OpcaoInstrucoes = OpcaoJogar
+
+teclaParaDirecao :: Key -> Maybe Direcao
+teclaParaDirecao (SpecialKey KeyUp)    = Just Cima
+teclaParaDirecao (SpecialKey KeyDown)  = Just Baixo
+teclaParaDirecao (SpecialKey KeyLeft)  = Just Esquerda
+teclaParaDirecao (SpecialKey KeyRight) = Just Direita
+teclaParaDirecao (Char c) 
+                | c == 'w' || c == 'W' = Just Cima
+                | c == 'a' || c == 'A' = Just Esquerda
+                | c == 's' || c == 'S' = Just Baixo
+                | c == 'd' || c == 'D' = Just Direita
 
 -- | Confirma a opção selecionada no menu e muda para o ecrã correspondente.
 confirmarOpcaoMenu :: Motherload -> Motherload
