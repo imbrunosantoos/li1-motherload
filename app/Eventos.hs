@@ -11,6 +11,7 @@ module Eventos where
 import Graphics.Gloss.Interface.Pure.Game
 import Labs2026
 import Motherload
+import Tarefa0_2026
 
 -- | Avança de forma circular para a opção seguinte do menu.
 proximaOpcao :: OpcaoMenu -> OpcaoMenu
@@ -34,6 +35,12 @@ teclaParaDirecao (Char c)
                 | c == 's' || c == 'S' = Just Baixo
                 | c == 'd' || c == 'D' = Just Direita
 teclaParaDirecao _ = Nothing
+
+jogadaDoEdificio :: Jogo -> Maybe Jogada
+jogadaDoEdificio jogo = case edificioEm (posicaoEscavadora (escavadoraJogo jogo)) (jogo) of
+  Just Refinaria -> Just Vende
+  Just Posto     -> Just Abastece
+  _              -> Nothing
 
 -- | Confirma a opção selecionada no menu e muda para o ecrã correspondente.
 confirmarOpcaoMenu :: Motherload -> Motherload
