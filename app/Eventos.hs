@@ -36,6 +36,7 @@ teclaParaDirecao (Char c)
                 | c == 'd' || c == 'D' = Just Direita
 teclaParaDirecao _ = Nothing
 
+-- | A jogada do edifício onde está a escavadora-Vende na Refinaria,Abastece no Posto e outro local- nothing.
 jogadaDoEdificio :: Jogo -> Maybe Jogada
 jogadaDoEdificio jogo = case edificioEm (posicaoEscavadora (escavadoraJogo jogo)) (jogo) of
   Just Refinaria -> Just Vende
