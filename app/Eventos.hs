@@ -58,7 +58,7 @@ reageEventoJogo (EventKey (Char c) Down _ _) ml
 reageEventoJogo (EventKey tecla Down _ _) ml
   | teclaParaDirecao tecla /= Nothing = ml { direcaoPremida = teclaParaDirecao tecla}
 reageEventoJogo (EventKey tecla Up _ _) ml
-  | teclaParaDirecao tecla == direcaoPremida ml  = ml { direcaoPremida = Nothing}
+  | teclaParaDirecao tecla == direcaoPremida ml  = ml { direcaoPremida = Nothing} -- se não tiver pressionado...
 reageEventoJogo _ ml = ml
 
 -- | Trata os eventos no ecrã de instruções (permite voltar ao menu com @m@ ou @M@).
