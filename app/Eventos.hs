@@ -63,6 +63,7 @@ reageEventoMenu _ ml = ml
 reageEventoJogo :: Event -> Motherload -> Motherload
 reageEventoJogo (EventKey (Char c) Down _ _) ml
   | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
+  | c == 'e' || c == 'E' = ml { jogadaPendente = jogadaDoEdificio (jogoAtual ml)}
 reageEventoJogo (EventKey tecla Down _ _) ml
   | teclaParaDirecao tecla /= Nothing = ml { direcaoPremida = teclaParaDirecao tecla }
 reageEventoJogo (EventKey tecla Up _ _) ml
