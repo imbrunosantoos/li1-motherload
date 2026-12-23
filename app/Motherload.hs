@@ -68,7 +68,7 @@ escavadoraExemplo = Escavadora
   , combustivelEscavadora = 200, depositoEscavadora = 200
   , vidaEscavadora = 100, vidaMaximaEscavadora = 100
   , brocaEscavadora = 1, cargaEscavadora = [], capacidadeEscavadora = 20
-  , quedaEscavadora = 0, voandoEscavadora = False, dinamitesEscavadora = 0
+  , quedaEscavadora = 0, voandoEscavadora = False, dinamitesEscavadora = 3
   }
 
 -- | Jogo do exemplo do enunciado (válido segundo a Tarefa 1), com uma dinamite em (1,3).
