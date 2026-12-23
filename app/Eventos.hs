@@ -55,6 +55,8 @@ reageEventoMenu _ ml = ml
 reageEventoJogo :: Event -> Motherload -> Motherload
 reageEventoJogo (EventKey (Char c) Down _ _) ml
   | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
+reageEventoJogo (EventKey tecla Down _ _) ml
+  | teclaParaDirecao tecla /= Nothing = ml { direcaoPremida = teclaParaDirecao tecla}
 reageEventoJogo _ ml = ml
 
 -- | Trata os eventos no ecrã de instruções (permite voltar ao menu com @m@ ou @M@).
