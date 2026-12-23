@@ -56,9 +56,9 @@ reageEventoJogo :: Event -> Motherload -> Motherload
 reageEventoJogo (EventKey (Char c) Down _ _) ml
   | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
 reageEventoJogo (EventKey tecla Down _ _) ml
-  | teclaParaDirecao tecla /= Nothing = ml { direcaoPremida = teclaParaDirecao tecla}
+  | teclaParaDirecao tecla /= Nothing = ml { direcaoPremida = teclaParaDirecao tecla }
 reageEventoJogo (EventKey tecla Up _ _) ml
-  | teclaParaDirecao tecla == direcaoPremida ml  = ml { direcaoPremida = Nothing } -- se não tiver pressionado...
+  | teclaParaDirecao tecla == direcaoPremida ml = ml { direcaoPremida = Nothing } -- se não tiver pressionado, volta ao estado normal.
 reageEventoJogo (EventKey (SpecialKey KeySpace) Down _ _) ml = ml { jogadaPendente = Just LargaDinamite }
 reageEventoJogo _ ml = ml
 
