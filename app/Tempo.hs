@@ -47,6 +47,7 @@ fazTick ml = ml {jogoAtual = novo,
    where
         novo = avancaTempo (efetuaJogada (jogadaDoTick ml) (jogoAtual ml))
 
+-- | Ecrã a mostrar depois de um tick: o de fim, se o jogo acabou, ou o de jogo.
 ecraDepoisDoTick :: Jogo -> Ecra
 ecraDepoisDoTick jogo = if perdeuJogo jogo then EcraFim  else EcraJogo
 
