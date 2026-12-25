@@ -63,7 +63,8 @@ reageEventoMenu _ ml = ml
 -- as setas e o WASD escolhem a direção, o espaço larga uma dinamite , a tecla E usa o edifício e a tecla M volta ao menu.
 reageEventoJogo :: Event -> Motherload -> Motherload
 reageEventoJogo (EventKey (Char c) Down _ _) ml
-  | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
+  | c == 'm' || c == 'M' = ml { ecraAtual      = EcraMenu, 
+                                direcaoPremida = Nothing }
   | c == 'e' || c == 'E' = ml { jogadaPendente = jogadaDoEdificio (jogoAtual ml)}
 reageEventoJogo (EventKey tecla Down _ _) ml
   | teclaParaDirecao tecla /= Nothing = ml { direcaoPremida = teclaParaDirecao tecla }
