@@ -19,6 +19,7 @@ causaDoFim jogo
     | semVida(escavadoraJogo jogo)= "Sem Vida" 
     | otherwise = "Sem Combustivel"
 
+-- | Desenha o ecrã de fim do jogo, com a causa e as teclas
 desenhaFim :: Jogo -> Picture
 desenhaFim jogo =
   Pictures  
