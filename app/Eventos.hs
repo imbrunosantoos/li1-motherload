@@ -78,6 +78,7 @@ reageEventoInstrucoes (EventKey (Char c) Down _ _) ml
   | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
 reageEventoInstrucoes _ ml = ml
 
+-- | Trata os eventos no ecrã de fim: Enter começa um jogo novo e M volta ao menu.
 reageEventoFim :: Event -> Motherload -> Motherload
 reageEventoFim (EventKey (SpecialKey KeyEnter) Down _ _) _ = estadoInicial { ecraAtual = EcraJogo}
 reageEventoFim (EventKey (Char c) Down _ _) _

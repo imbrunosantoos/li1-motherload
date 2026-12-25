@@ -20,7 +20,7 @@ data Ecra
     EcraJogo
   | -- | Ecrã com as teclas da aplicação.
     EcraInstrucoes
-  | 
+  | -- | Ecrã de fim do jogo.
     EcraFim
   deriving (Eq, Show)
 
