@@ -78,9 +78,16 @@ reageEventoInstrucoes (EventKey (Char c) Down _ _) ml
   | c == 'm' || c == 'M' = ml { ecraAtual = EcraMenu }
 reageEventoInstrucoes _ ml = ml
 
+reageEventoFim :: Event -> Motherload -> Motherload
+reageEventoFim (EventKey (SpecialKey KeyEnter) Down _ _) _ = estadoInicial { ecraAtual = EcraJogo}
+reageEventoFim (EventKey (Char c) Down _ _) _
+  | c == 'm' || c == 'M' = estadoInicial { ecraAtual = EcraMenu } 
+reageEventoFim _ ml = ml
+
 -- | Função que altera o estado do jogo no Gloss.
 reageEventos :: Event -> Motherload -> Motherload
 reageEventos ev ml = case ecraAtual ml of
   EcraMenu       -> reageEventoMenu ev ml
   EcraJogo       -> reageEventoJogo ev ml
   EcraInstrucoes -> reageEventoInstrucoes ev ml
+  EcraFim        -> reageEventoFim ev ml
