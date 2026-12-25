@@ -18,4 +18,15 @@ causaDoFim :: Jogo -> String
 causaDoFim jogo
     | semVida(escavadoraJogo jogo)= "Sem Vida" 
     | otherwise = "Sem Combustivel"
-    
+
+desenhaFim :: Jogo -> Picture
+desenhaFim jogo =
+  Pictures  
+  [ Translate (-260) 180
+    $ Scale 0.45 0.45
+    $ Color corTitulo
+    $ Text "FIM DO JOGO",
+    Translate (-260) 60
+    $ Scale 0.22 0.22
+    $ Color corNormal
+    $ Text (causaDoFim jogo)]
