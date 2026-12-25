@@ -41,5 +41,12 @@ jogadaDoTick ml = case jogadaPendente(ml) of
 
 -- | Avança o jogo um tick
 fazTick :: Motherload -> Motherload
-fazTick ml = ml {jogoAtual = avancaTempo (efetuaJogada (jogadaDoTick ml) (jogoAtual ml)),
-                jogadaPendente = Nothing}
+fazTick ml = ml {jogoAtual = novo,
+                jogadaPendente = Nothing,
+                ecraAtual = ecraDepoisDoTick novo}
+   where
+        novo = avancaTempo (efetuaJogada (jogadaDoTick ml) (jogoAtual ml))
+
+ecraDepoisDoTick :: Jogo -> Ecra
+ecraDepoisDoTick jogo = if perdeuJogo jogo then EcraFim  else EcraJogo
+
