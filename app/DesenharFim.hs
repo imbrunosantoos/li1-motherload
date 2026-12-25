@@ -29,4 +29,8 @@ desenhaFim jogo =
     Translate (-260) 60
     $ Scale 0.22 0.22
     $ Color corNormal
-    $ Text (causaDoFim jogo)]
+    $ Text (causaDoFim jogo),
+    Translate (-260) (-120)
+    $ Scale 0.16 0.16
+    $ Color corSelecionada
+    $ Text "Enter: jogar de novo | M: menu"]
