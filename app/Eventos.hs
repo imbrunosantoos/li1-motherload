@@ -13,6 +13,7 @@ import Labs2026
 import Motherload
 import Tarefa0_2026
 import Tarefa2
+import Data.Char 
 
 -- | Avança de forma circular para a opção seguinte do menu.
 proximaOpcao :: OpcaoMenu -> OpcaoMenu
@@ -88,6 +89,12 @@ reageEventoFim (EventKey (SpecialKey KeyEnter) Down _ _) _ = estadoInicial { ecr
 reageEventoFim (EventKey (Char c) Down _ _) _
   | c == 'm' || c == 'M' = estadoInicial { ecraAtual = EcraMenu } 
 reageEventoFim _ ml = ml
+
+teclaParaCompra :: Char -> Maybe Jogada
+teclaParaCompra c
+  | c == 'r' || c == 'R' = Just Repara
+  | c >= '1' && c <= '9' = Just (Compra ( (digitToInt c) - 1))
+  | otherwise = Nothing
 
 -- | Trata os eventos na loja: E volta ao jogo.
 reageEventoLoja :: Event -> Motherload -> Motherload
