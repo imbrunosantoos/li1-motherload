@@ -27,10 +27,20 @@ corItem jogo (preco, melhoria)
     | creditosJogo jogo >= preco && eMelhoria (melhoria) (escavadoraJogo jogo) = corSelecionada 
     | otherwise = greyN 0.5
 
+-- | Desenha um item da loja na sua linha, com a tecla, a melhoria e o preço.
 desenhaItem :: Jogo -> Int -> (Creditos, Melhoria) -> Picture
 desenhaItem jogo i (preco, melhoria) =
   Translate (-260) (160 - 40 * fromIntegral i)
     $ Scale 0.16 0.16
     $ Color (corItem (jogo) (preco,melhoria))
     $ Text (show (i + 1) ++ ": " ++ textoMelhoria melhoria ++ " - " ++ show preco ++ " creditos")
-    
+
+desenhaLoja :: Jogo -> Picture
+desenhaLoja jogo = Pictures (textos ++ itens)
+  where
+    textos =
+      [ Translate (-260) 280    $ Scale 0.35 0.35 $ Color corTitulo $ Text "OFICINA"
+      , Translate (-260) 220    $ Scale 0.18 0.18 $ Color corNormal $ Text ("Creditos: " ++ show (creditosJogo jogo)) 
+      , Translate (-260) (-240) $ Scale 0.16 0.16 $ Color corNormal $ Text "1 a 9: comprar | R: reparar | E: sair"
+      ]
+    itens = [desenhaItem jogo i item | (i, item) <- zip [0 ..] (lojaJogo jogo) ]
