@@ -36,3 +36,6 @@ desenhaLinha i texto =
     $ Scale 0.14 0.14
     $ Color corNormal
     $ Text texto
+
+desenhaHUD :: Jogo -> Picture
+desenhaHUD jogo = Pictures [ desenhaLinha i texto| (i, texto) <- zip [0..] (textosHUD jogo) ]

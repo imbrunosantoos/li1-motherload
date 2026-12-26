@@ -15,12 +15,13 @@ import Motherload
 import DesenharJogo
 import DesenharFim
 import DesenharLoja
+import DesenharHUD
 
 -- | Função que desenha o estado atual da aplicação no Gloss.
 desenha :: Motherload -> Picture
 desenha ml = case ecraAtual ml of
   EcraMenu       -> desenhaMenu ml
-  EcraJogo       -> desenhaJogo (jogoAtual ml)
+  EcraJogo       -> Pictures [desenhaJogo (jogoAtual ml), desenhaHUD (jogoAtual ml)]
   EcraInstrucoes -> desenhaInstrucoes 
   EcraFim        -> desenhaFim (jogoAtual ml)
   EcraLoja       -> desenhaLoja (jogoAtual ml)
