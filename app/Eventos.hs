@@ -97,7 +97,7 @@ teclaParaCompra c
   | c >= '1' && c <= '9' = Just (Compra ( (digitToInt c) - 1))
   | otherwise = Nothing
 
--- | Trata os eventos na loja: E volta ao jogo.
+-- | Trata os eventos na loja: 1 a 9 compram, R repara e E volta ao jogo.
 reageEventoLoja :: Event -> Motherload -> Motherload
 reageEventoLoja (EventKey (Char c) Down _ _ ) ml
   | (c == 'e' || c == 'E') && estaEm Oficina (jogoAtual ml) = ml {ecraAtual = EcraJogo}
