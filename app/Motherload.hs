@@ -22,7 +22,7 @@ data Ecra
     EcraInstrucoes
   | -- | Ecrã de fim do jogo.
     EcraFim
-  |
+  | -- | Loja da Oficina.
     EcraLoja
   deriving (Eq, Show)
 

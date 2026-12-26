@@ -89,6 +89,7 @@ reageEventoFim (EventKey (Char c) Down _ _) _
   | c == 'm' || c == 'M' = estadoInicial { ecraAtual = EcraMenu } 
 reageEventoFim _ ml = ml
 
+-- | Trata os eventos na loja: E volta ao jogo.
 reageEventoLoja :: Event -> Motherload -> Motherload
 reageEventoLoja (EventKey (Char c) Down _ _ ) ml
   | (c == 'e' || c == 'E') && estaEm Oficina (jogoAtual ml) = ml {ecraAtual = EcraJogo}
