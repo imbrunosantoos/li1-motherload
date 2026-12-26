@@ -12,6 +12,7 @@ import Graphics.Gloss.Interface.Pure.Game
 import Labs2026
 import Motherload
 import Tarefa0_2026
+import Tarefa2
 
 -- | Avança de forma circular para a opção seguinte do menu.
 proximaOpcao :: OpcaoMenu -> OpcaoMenu
@@ -65,6 +66,8 @@ reageEventoJogo :: Event -> Motherload -> Motherload
 reageEventoJogo (EventKey (Char c) Down _ _) ml
   | c == 'm' || c == 'M' = ml { ecraAtual      = EcraMenu, 
                                 direcaoPremida = Nothing }
+  | (c == 'e' || c == 'E') && estaEm  Oficina (jogoAtual ml) = ml { ecraAtual      = EcraLoja,
+                                                                  direcaoPremida = Nothing }
   | c == 'e' || c == 'E' = ml { jogadaPendente = jogadaDoEdificio (jogoAtual ml)}
 reageEventoJogo (EventKey tecla Down _ _) ml
   | teclaParaDirecao tecla /= Nothing = ml { direcaoPremida = teclaParaDirecao tecla }
@@ -86,6 +89,11 @@ reageEventoFim (EventKey (Char c) Down _ _) _
   | c == 'm' || c == 'M' = estadoInicial { ecraAtual = EcraMenu } 
 reageEventoFim _ ml = ml
 
+reageEventoLoja :: Event -> Motherload -> Motherload
+reageEventoLoja (EventKey (Char c) Down _ _ ) ml
+  | (c == 'e' || c == 'E') && estaEm Oficina (jogoAtual ml) = ml {ecraAtual = EcraJogo}
+reageEventoLoja _ ml = ml
+
 -- | Função que altera o estado do jogo no Gloss.
 reageEventos :: Event -> Motherload -> Motherload
 reageEventos ev ml = case ecraAtual ml of
@@ -93,3 +101,4 @@ reageEventos ev ml = case ecraAtual ml of
   EcraJogo       -> reageEventoJogo ev ml
   EcraInstrucoes -> reageEventoInstrucoes ev ml
   EcraFim        -> reageEventoFim ev ml
+  EcraLoja       -> reageEventoLoja ev ml 

@@ -22,6 +22,8 @@ data Ecra
     EcraInstrucoes
   | -- | Ecrã de fim do jogo.
     EcraFim
+  |
+    EcraLoja
   deriving (Eq, Show)
 
 -- | Opções do menu inicial.
