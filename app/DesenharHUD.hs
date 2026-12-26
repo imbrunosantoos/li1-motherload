@@ -13,6 +13,7 @@ import Tarefa0_2026
 import Graphics.Gloss
 import Motherload
 
+-- | Altura no ecrã de uma linha do painel, a contar do 0.
 alturaLinha :: Int -> Float
 alturaLinha i = 320 - (fromIntegral i * 35)
 
@@ -28,6 +29,7 @@ textosHUD jogo =
   where
     esc = escavadoraJogo jogo
 
+-- | Desenha um texto do painel na sua linha.
 desenhaLinha :: Int -> String -> Picture
 desenhaLinha i texto =
   Translate (-620) (alturaLinha i)
