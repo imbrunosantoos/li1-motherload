@@ -37,5 +37,6 @@ desenhaLinha i texto =
     $ Color corNormal
     $ Text texto
 
+-- | Desenha o painel do jogo: vida, combustível, carga, dinamites e créditos.
 desenhaHUD :: Jogo -> Picture
 desenhaHUD jogo = Pictures [ desenhaLinha i texto| (i, texto) <- zip [0..] (textosHUD jogo) ]
