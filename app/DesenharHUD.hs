@@ -10,6 +10,11 @@ module DesenharHUD where
 
 import Labs2026
 import Tarefa0_2026
+import Graphics.Gloss
+import Motherload
+
+alturaLinha :: Int -> Float
+alturaLinha i = 320 - (fromIntegral i * 35)
 
 -- | Textos do painel, um por linha: vida, combustível, carga, dinamites e créditos.
 textosHUD :: Jogo -> [String]
@@ -22,4 +27,10 @@ textosHUD jogo =
   ]
   where
     esc = escavadoraJogo jogo
-    
+
+desenhaLinha :: Int -> String -> Picture
+desenhaLinha i texto =
+  Translate (-620) (alturaLinha i)
+    $ Scale 0.14 0.14
+    $ Color corNormal
+    $ Text texto
