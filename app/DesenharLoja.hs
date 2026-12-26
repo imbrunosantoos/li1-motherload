@@ -35,6 +35,7 @@ desenhaItem jogo i (preco, melhoria) =
     $ Color (corItem (jogo) (preco,melhoria))
     $ Text (show (i + 1) ++ ": " ++ textoMelhoria melhoria ++ " - " ++ show preco ++ " creditos")
 
+-- | Desenha a loja da Oficina: o título, os créditos, os itens e as teclas.
 desenhaLoja :: Jogo -> Picture
 desenhaLoja jogo = Pictures (textos ++ itens)
   where
