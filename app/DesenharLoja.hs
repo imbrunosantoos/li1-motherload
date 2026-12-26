@@ -13,6 +13,7 @@ import Graphics.Gloss
 import Motherload
 import Tarefa2
 
+-- | Texto que descreve uma melhoria na loja.
 textoMelhoria :: Melhoria -> String
 textoMelhoria (Broca n)     = "Broca Nivel " ++ show n -- show transforma o número 2 em "2".
 textoMelhoria (Vida v)      = "Vida Maxima " ++ show v
@@ -20,6 +21,7 @@ textoMelhoria (Deposito d)  = "Deposito de " ++ show d
 textoMelhoria (Carga c)     = "Carga Ate " ++ show c
 textoMelhoria (Dinamites d) = "Mais " ++ show d ++ " Dinamites"
 
+-- | Cor de um item da loja: verde se dá para comprar, cinzento se não.
 corItem :: Jogo -> (Creditos, Melhoria) -> Color
 corItem jogo (preco, melhoria)
     | creditosJogo jogo >= preco && eMelhoria (melhoria) (escavadoraJogo jogo) = corSelecionada 
