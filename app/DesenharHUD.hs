@@ -11,6 +11,7 @@ module DesenharHUD where
 import Labs2026
 import Tarefa0_2026
 
+-- | Textos do painel, um por linha: vida, combustível, carga, dinamites e créditos.
 textosHUD :: Jogo -> [String]
 textosHUD jogo =
   [ "Vida: " ++ show (vidaEscavadora esc) ++ "/" ++ show (vidaMaximaEscavadora esc)
@@ -21,3 +22,4 @@ textosHUD jogo =
   ]
   where
     esc = escavadoraJogo jogo
+    
