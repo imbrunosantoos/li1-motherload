@@ -117,7 +117,7 @@ posJanelaY = 0
 
 -- | Lado de cada bloco em píxeis.
 tamanhoBloco :: Float
-tamanhoBloco = 32
+tamanhoBloco = 64
 
 -- | Cor de fundo da aplicação.
 corFundo :: Color
