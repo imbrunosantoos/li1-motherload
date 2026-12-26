@@ -66,6 +66,7 @@ executable motherload-game
         DesenharJogo
         DesenharMenu
         DesenharFim
+        DesenharLoja
         Eventos
         Tempo
 
