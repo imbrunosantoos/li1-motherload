@@ -101,6 +101,9 @@ teclaParaCompra c
 reageEventoLoja :: Event -> Motherload -> Motherload
 reageEventoLoja (EventKey (Char c) Down _ _ ) ml
   | (c == 'e' || c == 'E') && estaEm Oficina (jogoAtual ml) = ml {ecraAtual = EcraJogo}
+  | otherwise = case teclaParaCompra c of
+      Nothing -> ml
+      Just j -> ml {jogoAtual = efetuaJogada j (jogoAtual ml)}
 reageEventoLoja _ ml = ml
 
 -- | Função que altera o estado do jogo no Gloss.
