@@ -90,6 +90,7 @@ reageEventoFim (EventKey (Char c) Down _ _) _
   | c == 'm' || c == 'M' = estadoInicial { ecraAtual = EcraMenu } 
 reageEventoFim _ ml = ml
 
+-- | Traduz uma tecla da loja na jogada correspondente: comprar um item ou reparar.
 teclaParaCompra :: Char -> Maybe Jogada
 teclaParaCompra c
   | c == 'r' || c == 'R' = Just Repara
