@@ -26,3 +26,11 @@ corItem :: Jogo -> (Creditos, Melhoria) -> Color
 corItem jogo (preco, melhoria)
     | creditosJogo jogo >= preco && eMelhoria (melhoria) (escavadoraJogo jogo) = corSelecionada 
     | otherwise = greyN 0.5
+
+desenhaItem :: Jogo -> Int -> (Creditos, Melhoria) -> Picture
+desenhaItem jogo i (preco, melhoria) =
+  Translate (-260) (160 - 40 * fromIntegral i)
+    $ Scale 0.16 0.16
+    $ Color (corItem (jogo) (preco,melhoria))
+    $ Text (show (i + 1) ++ ": " ++ textoMelhoria melhoria ++ " - " ++ show preco ++ " creditos")
+    
