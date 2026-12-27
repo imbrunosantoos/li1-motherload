@@ -33,3 +33,7 @@ valorVendido Vende jogo
   | estaEm Refinaria jogo && not(perdeuJogo jogo) = valorCarga (escavadoraJogo jogo) 
   | otherwise  = 0
 valorVendido _ _ = 0
+
+pontuacao :: Creditos -> Jogo -> Int
+pontuacao vendido jogo = vendido + vidaEscavadora (escavadoraJogo jogo) +
+                         valorCarga (escavadoraJogo jogo) + creditosJogo jogo
