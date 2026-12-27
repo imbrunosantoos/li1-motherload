@@ -27,6 +27,7 @@ proximoEstado jogada jogo
   | perdeuJogo jogo = jogo
   | otherwise = avancaTempo (efetuaJogada jogada jogo)
 
+-- | Créditos que uma jogada rende: o valor da carga, se vender na Refinaria, ou 0.
 valorVendido :: Jogada -> Jogo -> Creditos
 valorVendido Vende jogo
   | estaEm Refinaria jogo && not(perdeuJogo jogo) = valorCarga (escavadoraJogo jogo) 
