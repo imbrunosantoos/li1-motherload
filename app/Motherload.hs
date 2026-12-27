@@ -51,6 +51,7 @@ data Motherload = Motherload
     direcaoPremida :: Maybe Direcao,
     -- | Ação de uma só vez à espera do próximo tick, por exemplo da LargaDinamite
     jogadaPendente :: Maybe Jogada,
+    -- | Valor total dos minérios vendidos desde o início do jogo.
     vendidoTotal :: Creditos
 
   }
