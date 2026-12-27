@@ -49,3 +49,9 @@ andaAte :: Int -> Int -> [Jogada]
 andaAte origem destino
   | destino > origem  = replicate (destino - origem) (Move Direita)
   | otherwise = replicate (origem - destino) (Move Esquerda)
+
+colunaDe :: TipoEdificio -> [Edificio] -> Int
+colunaDe _ [] = 0
+colunaDe tipo (e:es)
+  | tipo == (tipoEdificio e) =  snd (posicaoEdificio e)
+  | otherwise = colunaDe tipo es
