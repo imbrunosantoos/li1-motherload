@@ -50,6 +50,7 @@ andaAte origem destino
   | destino > origem  = replicate (destino - origem) (Move Direita)
   | otherwise = replicate (origem - destino) (Move Esquerda)
 
+-- | Coluna do primeiro edifício do tipo dado.
 colunaDe :: TipoEdificio -> [Edificio] -> Int
 colunaDe _ [] = 0
 colunaDe tipo (e:es)
