@@ -12,6 +12,7 @@ import Labs2026
 import Tarefa3
 import Graphics.Gloss
 import Motherload
+import Tarefa6
 
 -- | Explica porque é que o jogo acabou: falta de vida ou de combustível
 causaDoFim :: Jogo -> String
@@ -20,8 +21,8 @@ causaDoFim jogo
     | otherwise = "Sem Combustivel"
 
 -- | Desenha o ecrã de fim do jogo, com a causa e as teclas
-desenhaFim :: Jogo -> Picture
-desenhaFim jogo =
+desenhaFim :: Creditos -> Jogo -> Picture
+desenhaFim vendido jogo =
   Pictures  
   [ Translate (-260) 180
     $ Scale 0.45 0.45
@@ -31,6 +32,10 @@ desenhaFim jogo =
     $ Scale 0.22 0.22
     $ Color corNormal
     $ Text (causaDoFim jogo),
+    Translate (-260) 0
+    $ Scale 0.22 0.22
+    $ Color corNormal
+    $ Text ("Pontuacao: " ++ show (pontuacao vendido jogo)),
     Translate (-260) (-120)
     $ Scale 0.16 0.16
     $ Color corSelecionada

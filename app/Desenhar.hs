@@ -23,5 +23,5 @@ desenha ml = case ecraAtual ml of
   EcraMenu       -> desenhaMenu ml
   EcraJogo       -> Pictures [desenhaJogo (jogoAtual ml), desenhaHUD (jogoAtual ml)]
   EcraInstrucoes -> desenhaInstrucoes 
-  EcraFim        -> desenhaFim (jogoAtual ml)
+  EcraFim        -> desenhaFim (vendidoTotal ml) (jogoAtual ml)
   EcraLoja       -> desenhaLoja (jogoAtual ml)
