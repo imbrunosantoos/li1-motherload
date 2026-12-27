@@ -20,6 +20,7 @@ A lista pode ter menos jogadas do que o máximo; as jogadas para além do máxim
 bot :: Int -> Jogo -> [Jogada]
 bot i j = undefined
 
+-- | Estado do jogo depois de fazer uma jogada e avançar o tempo um tick.
 proximoEstado :: Jogada -> Jogo -> Jogo
 proximoEstado jogada jogo
   | perdeuJogo jogo = jogo
