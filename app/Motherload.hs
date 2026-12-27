@@ -50,7 +50,9 @@ data Motherload = Motherload
     -- dá a jogada move nessa direção
     direcaoPremida :: Maybe Direcao,
     -- | Ação de uma só vez à espera do próximo tick, por exemplo da LargaDinamite
-    jogadaPendente :: Maybe Jogada
+    jogadaPendente :: Maybe Jogada,
+    vendidoTotal :: Creditos
+
   }
 
 -- | Mapa exemplo do enunciado: 7 linhas e 13 colunas.
@@ -97,7 +99,7 @@ estadoInicial = Motherload
   , tempoAcumulado   = 0
   , direcaoPremida   = Nothing
   , jogadaPendente   = Nothing
-  }
+  , vendidoTotal     = 0}
 
 -- | Largura da janela em píxeis.
 larguraJanela :: Int

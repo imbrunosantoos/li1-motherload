@@ -12,6 +12,7 @@ import Motherload
 import Labs2026
 import Tarefa2
 import Tarefa3
+import Tarefa6
 
 -- | Tempo em segundos.
 type Segundos = Float
@@ -42,6 +43,7 @@ jogadaDoTick ml = case jogadaPendente(ml) of
 -- | Avança o jogo um tick
 fazTick :: Motherload -> Motherload
 fazTick ml = ml {jogoAtual = novo,
+                vendidoTotal = vendidoTotal ml + valorVendido (jogadaDoTick ml) (jogoAtual ml),
                 jogadaPendente = Nothing,
                 ecraAtual = ecraDepoisDoTick novo}
    where
