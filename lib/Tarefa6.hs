@@ -44,6 +44,7 @@ simula :: [Jogada] -> Creditos -> Jogo -> (Creditos, Jogo)
 simula [] vendido jogo     = (vendido, jogo)
 simula (x:xs) vendido jogo = simula xs (vendido + valorVendido x jogo) (proximoEstado x jogo)
 
+-- | Jogadas para andar de uma coluna até outra, pela superfície.
 andaAte :: Int -> Int -> [Jogada]
 andaAte origem destino
   | destino > origem  = replicate (destino - origem) (Move Direita)
