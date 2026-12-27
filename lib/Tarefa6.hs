@@ -34,6 +34,7 @@ valorVendido Vende jogo
   | otherwise  = 0
 valorVendido _ _ = 0
 
+-- | Pontuação de um jogo: o valor já vendido, a carga, a vida e os créditos.
 pontuacao :: Creditos -> Jogo -> Int
 pontuacao vendido jogo = vendido + vidaEscavadora (escavadoraJogo jogo) +
                          valorCarga (escavadoraJogo jogo) + creditosJogo jogo
