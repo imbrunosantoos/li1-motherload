@@ -43,3 +43,8 @@ pontuacao vendido jogo = vendido + vidaEscavadora (escavadoraJogo jogo) +
 simula :: [Jogada] -> Creditos -> Jogo -> (Creditos, Jogo)
 simula [] vendido jogo     = (vendido, jogo)
 simula (x:xs) vendido jogo = simula xs (vendido + valorVendido x jogo) (proximoEstado x jogo)
+
+andaAte :: Int -> Int -> [Jogada]
+andaAte origem destino
+  | destino > origem  = replicate (destino - origem) (Move Direita)
+  | otherwise = replicate (origem - destino) (Move Esquerda)
