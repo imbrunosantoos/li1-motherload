@@ -39,7 +39,7 @@ pontuacao :: Creditos -> Jogo -> Int
 pontuacao vendido jogo = vendido + vidaEscavadora (escavadoraJogo jogo) +
                          valorCarga (escavadoraJogo jogo) + creditosJogo jogo
 
-
+-- | Aplica uma lista de jogadas e devolve o valor vendido e o jogo final.
 simula :: [Jogada] -> Creditos -> Jogo -> (Creditos, Jogo)
 simula [] vendido jogo     = (vendido, jogo)
 simula (x:xs) vendido jogo = simula xs (vendido + valorVendido x jogo) (proximoEstado x jogo)
