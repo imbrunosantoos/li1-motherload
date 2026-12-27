@@ -11,6 +11,7 @@ module Tarefa6 where
 import Labs2026
 import Tarefa2
 import Tarefa3
+import Tarefa0_2026
 
 {-| Função principal da Tarefa 6. Dado um número máximo de jogadas e um estado de jogo, devolve a
 sequência de jogadas a efetuar a partir desse estado.
@@ -25,3 +26,9 @@ proximoEstado :: Jogada -> Jogo -> Jogo
 proximoEstado jogada jogo
   | perdeuJogo jogo = jogo
   | otherwise = avancaTempo (efetuaJogada jogada jogo)
+
+valorVendido :: Jogada -> Jogo -> Creditos
+valorVendido Vende jogo
+  | estaEm Refinaria jogo && not(perdeuJogo jogo) = valorCarga (escavadoraJogo jogo) 
+  | otherwise  = 0
+valorVendido _ _ = 0
