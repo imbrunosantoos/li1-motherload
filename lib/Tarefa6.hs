@@ -19,7 +19,11 @@ sequência de jogadas a efetuar a partir desse estado.
 A lista pode ter menos jogadas do que o máximo; as jogadas para além do máximo são ignoradas.
 -}
 bot :: Int -> Jogo -> [Jogada]
-bot i j = undefined
+bot i j = sobe ++ repetePocos (i - length sobe) naSuperficie
+  where   
+    linha = fst (posicaoEscavadora (escavadoraJogo j))
+    sobe = replicate linha (Move Cima)
+    (_, naSuperficie) = simula sobe 0 j 
 
 -- | Estado do jogo depois de fazer uma jogada e avançar o tempo um tick.
 proximoEstado :: Jogada -> Jogo -> Jogo
