@@ -93,6 +93,7 @@ maiorNota ((nota, plano):resto)
 melhorPlano :: Jogo -> [[Jogada]] -> [Jogada]
 melhorPlano jogo ps = snd (maiorNota [ (ganhoPlano jogo p, p) | p <- ps ])
 
+-- | Repete o melhor poço enquanto houver jogadas e algum der ganho.
 repetePocos :: Int -> Jogo -> [Jogada]
 repetePocos n jogo
   | null melhor = [] -- verifica se está vazia
