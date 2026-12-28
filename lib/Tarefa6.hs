@@ -80,6 +80,7 @@ ganhoPlano jogo plano
   where
     (vendido, final) = simula plano (creditosJogo jogo) jogo
 
+-- | O par com a maior nota, ou nota 0 e plano vazio se nenhuma for positiva.
 maiorNota :: [(Float, [Jogada])] -> (Float, [Jogada])
 maiorNota [] = (0, [])
 maiorNota ((nota, plano):resto)
@@ -88,5 +89,6 @@ maiorNota ((nota, plano):resto)
   where
     (notaR, planoR) = maiorNota resto
 
+-- | O plano que ganha mais por jogada, ou a lista vazia se nenhum ganhar.
 melhorPlano :: Jogo -> [[Jogada]] -> [Jogada]
 melhorPlano jogo ps = snd (maiorNota [ (ganhoPlano jogo p, p) | p <- ps ])
