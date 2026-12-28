@@ -65,6 +65,7 @@ planoPoco jogo (c, p) =
     atual     = snd (posicaoEscavadora (escavadoraJogo jogo))
     refinaria = colunaDe Refinaria (edificiosJogo jogo) 
 
+-- | Todos os poços possíveis: um plano por cada coluna e profundidade.
 planos :: Jogo -> [[Jogada]]
 planos jogo = [ planoPoco jogo (c, p) | c <- [0 .. colunas - 1], p <- [1 .. linhas - 1] ]
   where
