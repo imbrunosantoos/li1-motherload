@@ -71,3 +71,10 @@ planos jogo = [ planoPoco jogo (c, p) | c <- [0 .. colunas - 1], p <- [1 .. linh
   where
     linhas  = length (mapaJogo jogo)
     colunas = length (head (mapaJogo jogo))
+
+ganhoPlano :: Jogo -> [Jogada] -> Float
+ganhoPlano jogo plano
+  | estaEm Refinaria final = fromIntegral ( (pontuacao vendido final) - (pontuacao (creditosJogo jogo) jogo) )  / fromIntegral (length plano)
+  | otherwise = 0
+  where
+    (vendido, final) = simula plano (creditosJogo jogo) jogo
