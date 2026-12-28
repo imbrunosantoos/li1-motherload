@@ -64,3 +64,9 @@ planoPoco jogo (c, p) =
   where
     atual     = snd (posicaoEscavadora (escavadoraJogo jogo))
     refinaria = colunaDe Refinaria (edificiosJogo jogo) 
+
+planos :: Jogo -> [[Jogada]]
+planos jogo = [ planoPoco jogo (c, p) | c <- [0 .. colunas - 1], p <- [1 .. linhas - 1] ]
+  where
+    linhas  = length (mapaJogo jogo)
+    colunas = length (head (mapaJogo jogo))
