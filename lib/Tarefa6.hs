@@ -79,3 +79,14 @@ ganhoPlano jogo plano
   | otherwise = 0
   where
     (vendido, final) = simula plano (creditosJogo jogo) jogo
+
+maiorNota :: [(Float, [Jogada])] -> (Float, [Jogada])
+maiorNota [] = (0, [])
+maiorNota ((nota, plano):resto)
+  | nota > notaR       = (nota, plano)
+  | otherwise = (notaR, planoR)
+  where
+    (notaR, planoR) = maiorNota resto
+
+melhorPlano :: Jogo -> [[Jogada]] -> [Jogada]
+melhorPlano jogo ps = snd (maiorNota [ (ganhoPlano jogo p, p) | p <- ps ])
