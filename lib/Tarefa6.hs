@@ -56,3 +56,10 @@ colunaDe _ [] = 0
 colunaDe tipo (e:es)
   | tipo == (tipoEdificio e) =  snd (posicaoEdificio e)
   | otherwise = colunaDe tipo es
+
+planoPoco :: Jogo -> (Int, Int) -> [Jogada]
+planoPoco jogo (c, p) =
+  andaAte atual c ++ replicate p (Move Baixo) ++ replicate p (Move Cima) ++ andaAte c refinaria ++ [Vende]
+  where
+    atual     = snd (posicaoEscavadora (escavadoraJogo jogo))
+    refinaria = colunaDe Refinaria (edificiosJogo jogo) 
