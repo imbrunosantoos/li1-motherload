@@ -72,6 +72,7 @@ planos jogo = [ planoPoco jogo (c, p) | c <- [0 .. colunas - 1], p <- [1 .. linh
     linhas  = length (mapaJogo jogo)
     colunas = length (head (mapaJogo jogo))
 
+-- | Pontos que um plano ganha por jogada, ou 0 se não acabar na Refinaria.
 ganhoPlano :: Jogo -> [Jogada] -> Float
 ganhoPlano jogo plano
   | estaEm Refinaria final = fromIntegral ( (pontuacao vendido final) - (pontuacao (creditosJogo jogo) jogo) )  / fromIntegral (length plano)
