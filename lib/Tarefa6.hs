@@ -92,3 +92,12 @@ maiorNota ((nota, plano):resto)
 -- | O plano que ganha mais por jogada, ou a lista vazia se nenhum ganhar.
 melhorPlano :: Jogo -> [[Jogada]] -> [Jogada]
 melhorPlano jogo ps = snd (maiorNota [ (ganhoPlano jogo p, p) | p <- ps ])
+
+repetePocos :: Int -> Jogo -> [Jogada]
+repetePocos n jogo
+  | null melhor = [] -- verifica se está vazia
+  | otherwise = melhor ++ repetePocos (n - length melhor) final
+  where
+    cabem      = [ p | p <- planos jogo, length p <= n]
+    melhor     = melhorPlano jogo cabem
+    (_, final) = simula melhor 0 jogo
