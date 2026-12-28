@@ -57,6 +57,7 @@ colunaDe tipo (e:es)
   | tipo == (tipoEdificio e) =  snd (posicaoEdificio e)
   | otherwise = colunaDe tipo es
 
+-- | Plano de um poço: ir à coluna, descer, subir, voltar à Refinaria e vender.
 planoPoco :: Jogo -> (Int, Int) -> [Jogada]
 planoPoco jogo (c, p) =
   andaAte atual c ++ replicate p (Move Baixo) ++ replicate p (Move Cima) ++ andaAte c refinaria ++ [Vende]
