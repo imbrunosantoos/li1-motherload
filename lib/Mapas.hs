@@ -18,6 +18,7 @@ minerioDaLinha l n
   | l <= 8    = if even n then Prata else Ouro
   | otherwise = if even n then Platina else Diamante
 
+-- | Bloco de uma linha a partir de um número de 0 a 99: a terra é o mais provável.
 blocoAleatorio :: Int -> Int -> Bloco
 blocoAleatorio l n
   | n < 8             = Rocha
