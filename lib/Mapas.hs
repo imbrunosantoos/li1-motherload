@@ -14,6 +14,13 @@ import Labs2026
 minerioDaLinha :: Int -> Int -> TipoMinerio
 minerioDaLinha l n
   | l <= 3    = if even n then Ferro else Bronze
-  | l <= 6  = if even n then Bronze else Prata
-  | l <= 8  = if even n then Prata else Ouro
+  | l <= 6    = if even n then Bronze else Prata
+  | l <= 8    = if even n then Prata else Ouro
   | otherwise = if even n then Platina else Diamante
+
+blocoAleatorio :: Int -> Int -> Bloco
+blocoAleatorio l n
+  | n < 8             = Rocha
+  | n >= 8 && n < 12  = Lava
+  | n >= 11 && n < 40 = Minerio (minerioDaLinha l n)
+  | otherwise         = Terra
