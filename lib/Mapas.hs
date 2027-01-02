@@ -10,6 +10,7 @@ module Mapas where
 
 import Labs2026
 
+-- | Minério de uma linha: quanto mais fundo, mais valioso. O número escolhe um de dois.
 minerioDaLinha :: Int -> Int -> TipoMinerio
 minerioDaLinha l n
   | l <= 3    = if even n then Ferro else Bronze
