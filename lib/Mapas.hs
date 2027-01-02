@@ -25,3 +25,7 @@ blocoAleatorio l n
   | n >= 8 && n < 12  = Lava
   | n >= 11 && n < 40 = Minerio (minerioDaLinha l n)
   | otherwise         = Terra
+
+linhasMapa :: Int -> [Int] -> Mapa
+linhasMapa _ [] = []
+linhasMapa l n = map (blocoAleatorio l) (take 13 n) : linhasMapa (l + 1) (drop 13 n )
