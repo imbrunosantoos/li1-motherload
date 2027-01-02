@@ -26,6 +26,13 @@ blocoAleatorio l n
   | n >= 11 && n < 40 = Minerio (minerioDaLinha l n)
   | otherwise         = Terra
 
+-- | Linhas de 13 blocos a partir de uma lista de números, começando na linha dada.
 linhasMapa :: Int -> [Int] -> Mapa
 linhasMapa _ [] = []
 linhasMapa l n = map (blocoAleatorio l) (take 13 n) : linhasMapa (l + 1) (drop 13 n )
+
+geraMapa :: Semente -> Mapa
+geraMapa s = superficie : linhasMapa 1 numeros
+  where
+    superficie = replicate 13 Ar
+    numeros    = [ mod x 100 | x <- geraAleatorios s (10*13) ]
