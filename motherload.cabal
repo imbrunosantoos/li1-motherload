@@ -24,6 +24,7 @@ library
         Tarefa2
         Tarefa3
         Tarefa6
+        Mapas
 
     build-depends:
         base, random
