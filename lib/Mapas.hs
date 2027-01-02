@@ -31,6 +31,7 @@ linhasMapa :: Int -> [Int] -> Mapa
 linhasMapa _ [] = []
 linhasMapa l n = map (blocoAleatorio l) (take 13 n) : linhasMapa (l + 1) (drop 13 n )
 
+-- | Mapa aleatório de 11 linhas e 13 colunas: a mesma semente dá sempre o mesmo mapa.
 geraMapa :: Semente -> Mapa
 geraMapa s = superficie : linhasMapa 1 numeros
   where
